@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #14171c;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-base font-sans text-fg antialiased;
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: #e09a62;
+    color: #101318;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e09a62;
+    outline-offset: 2px;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded px-5 text-[15px] font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-ink hover:bg-accent-strong active:bg-accent-deep;
+  }
+
+  .btn-ghost {
+    @apply border border-line bg-transparent text-fg hover:border-dim hover:bg-raised;
+  }
+
+  .btn-danger {
+    @apply border border-danger/60 text-danger hover:bg-danger/10;
+  }
+
+  .btn-sm {
+    @apply h-9 px-3 text-sm;
+  }
+
+  .field {
+    @apply h-11 w-full rounded border border-line bg-panel px-3 text-[15px] text-fg placeholder:text-dim/70 focus:border-accent focus:outline-none;
+  }
+
+  textarea.field {
+    @apply h-auto py-2.5;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-fg;
+  }
+
+  .chip {
+    @apply inline-flex h-8 shrink-0 items-center rounded-full border border-line px-3.5 text-sm text-dim transition-colors hover:border-dim hover:text-fg;
+  }
+
+  .chip-active {
+    @apply border-accent bg-accent text-ink hover:border-accent hover:text-ink;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
